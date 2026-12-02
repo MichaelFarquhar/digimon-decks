@@ -1083,7 +1083,7 @@ export const DECKS: readonly DeckEntry[] = [
     subtitle: 'APPMON // App Fusion & Link',
     tamer: 'Jussy',
     colors: ['green', 'white'],
-    href: 'https://digimoncard.io/deck/rebootmon-171427',
+    href: 'https://digimon.digilab.cards/decklist/132780#decklist',
     cards: [
       {
         id: 'BT25-056',
