@@ -182,6 +182,7 @@ body {
 
 /* Tamer Filter Bar (top-right) */
 .tamer-filter {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -266,187 +267,580 @@ body {
   color: #e2e8f0;
 }
 
+/* Header Single-Icon Randomizer Button */
+.header-randomize-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.44);
+  background: linear-gradient(
+    145deg,
+    rgba(14, 165, 233, 0.24),
+    rgba(99, 102, 241, 0.22)
+  );
+  color: #e0f2fe;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow:
+    0 0 22px rgba(56, 189, 248, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.22s ease,
+    color 0.2s ease;
+}
+
+.header-randomize-btn:hover {
+  border-color: rgba(56, 189, 248, 0.82);
+  background: linear-gradient(
+    145deg,
+    rgba(14, 165, 233, 0.38),
+    rgba(139, 92, 246, 0.34)
+  );
+  color: #ffffff;
+  box-shadow:
+    0 0 28px rgba(56, 189, 248, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.header-randomize-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.header-randomize-btn--active {
+  border-color: rgba(192, 132, 252, 0.72);
+  box-shadow:
+    0 0 24px rgba(192, 132, 252, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.header-randomize-btn__dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8, 0 0 4px #ffffff;
+}
+
 /* =========================================================
-   Action Bar & Per-Tamer Randomizer
+   Matchup Randomizer Modal
    ========================================================= */
-.action-bar-wrap {
-  margin-bottom: 1.75rem;
-  border-radius: 16px;
-  background: rgba(9, 17, 36, 0.76);
-  border: 1px solid var(--border-subtle);
+.randomizer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(2, 6, 18, 0.78);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.randomizer-modal {
+  position: relative;
+  width: 100%;
+  max-width: 1020px;
+  max-height: calc(100dvh - 2.5rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(14, 165, 233, 0.14), transparent 48%),
+    radial-gradient(circle at 86% 4%, rgba(168, 85, 247, 0.14), transparent 46%),
+    rgba(8, 15, 32, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.78),
+    0 0 60px -20px rgba(56, 189, 248, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   overflow: hidden;
 }
 
-.action-bar {
+.randomizer-modal__top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #38bdf8 0%, #fb7185 50%, #c084fc 100%);
+  z-index: 2;
+}
+
+.randomizer-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.05rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  flex-shrink: 0;
+}
+
+.randomizer-modal__title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.randomizer-modal__emblem {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #38bdf8;
+  background: linear-gradient(
+    145deg,
+    rgba(14, 165, 233, 0.24),
+    rgba(139, 92, 246, 0.18)
+  );
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+}
+
+.randomizer-modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.randomizer-modal__title span {
+  background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.randomizer-modal__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.22rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.randomizer-close-btn {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.randomizer-close-btn:hover {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(148, 163, 184, 0.48);
+  color: #ffffff;
+}
+
+.randomizer-close-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.randomizer-modal__body {
+  padding: 1.35rem 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.randomizer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+/* Individual Player Slot Card */
+.randomizer-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1rem 1.05rem;
+  border-radius: 20px;
+  background: rgba(12, 22, 46, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.randomizer-slot--rolling {
+  border-color: var(--slot-accent);
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.5),
+    0 0 32px -10px var(--slot-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.randomizer-slot--locked {
+  border-color: var(--slot-deck-border);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.5),
+    0 0 32px -12px var(--slot-deck-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.randomizer-slot__accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.randomizer-slot__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  position: relative;
+  z-index: 2;
+}
+
+.randomizer-slot__shuffling-pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0.24rem 0.58rem;
+  border-radius: 999px;
+  color: #f8fafc;
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  animation: randomizer-pulse 0.65s ease-in-out infinite;
+}
+
+.randomizer-slot__reroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.15s ease;
+}
+
+.randomizer-slot__reroll-btn:hover {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: var(--slot-accent);
+  color: #ffffff;
+}
+
+.randomizer-slot__reroll-btn:active {
+  transform: scale(0.95);
+}
+
+.randomizer-slot__reroll-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.randomizer-slot__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* 3-Card Stage inside Modal Slot */
+.randomizer-slot__stage {
+  position: relative;
+  height: 174px;
+  display: grid;
+  place-items: center;
+  margin: 0.25rem 0 0.7rem;
+  overflow: visible;
+}
+
+.randomizer-slot__halo {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(12px);
+}
+
+.randomizer-slot__ring {
+  position: absolute;
+  width: 152px;
+  height: 152px;
+  border-radius: 999px;
+  border: 1px dashed;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.randomizer-slot__scan-beam {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(0 0 8px var(--slot-accent));
+  opacity: 0.85;
+}
+
+.randomizer-slot__cards {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.randomizer-slot__card-item {
+  position: absolute;
+  transform-origin: center 80%;
+  will-change: transform;
+}
+
+.randomizer-slot .tcg-card {
+  width: 88px;
+  border-radius: 9px;
+}
+
+.randomizer-slot .tcg-card--ace {
+  width: 94px;
+}
+
+/* Slot Deck Details */
+.randomizer-slot__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.randomizer-slot__colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.45rem;
+}
+
+.randomizer-slot__deck-name {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  line-height: 1.2;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.randomizer-slot__deck-name--blur {
+  filter: blur(1.2px);
+  opacity: 0.85;
+}
+
+.randomizer-slot__deck-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-top: 0.22rem;
+  margin-bottom: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.randomizer-slot__link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.52rem 0.85rem;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition:
+    transform 0.16s ease,
+    filter 0.18s ease,
+    opacity 0.2s ease;
+}
+
+.randomizer-slot__link:hover:not(.randomizer-slot__link--disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.16);
+}
+
+.randomizer-slot__link--disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.randomizer-slot__empty {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Modal Footer */
+.randomizer-modal__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.85rem 1.25rem;
-  padding: 0.7rem 0.95rem;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem 1.15rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(5, 10, 22, 0.65);
+  flex-shrink: 0;
 }
 
-.action-bar__group {
+.randomizer-modal__footer-actions {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-}
-
-.action-bar__group--utilities {
+  gap: 0.65rem;
   margin-left: auto;
 }
 
-.action-bar__label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
-}
-
-.action-bar__controls {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.action-bar__divider {
-  width: 1px;
-  height: 24px;
-  background: rgba(148, 163, 184, 0.2);
-}
-
-.action-btn {
+.randomizer-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.46rem 0.82rem;
-  border-radius: 10px;
+  justify-content: center;
+  gap: 0.48rem;
+  min-height: 42px;
+  padding: 0.55rem 1.15rem;
+  border-radius: 12px;
   border: 1px solid rgba(148, 163, 184, 0.24);
-  background: rgba(15, 23, 42, 0.78);
-  color: #e2e8f0;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 700;
   cursor: pointer;
   transition:
-    background-color 0.2s ease,
+    background 0.2s ease,
     border-color 0.2s ease,
     color 0.2s ease,
     transform 0.15s ease,
     box-shadow 0.2s ease;
 }
 
-.action-btn:hover:not(:disabled) {
+.randomizer-btn:active {
+  transform: scale(0.97);
+}
+
+.randomizer-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.randomizer-btn--primary {
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.42),
+    rgba(139, 92, 246, 0.44)
+  );
+  border-color: rgba(56, 189, 248, 0.68);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+}
+
+.randomizer-btn--primary:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.58),
+    rgba(139, 92, 246, 0.58)
+  );
+  border-color: rgba(125, 211, 252, 0.9);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.36);
+}
+
+.randomizer-btn--secondary {
+  background: rgba(15, 23, 42, 0.84);
+  color: #e2e8f0;
+}
+
+.randomizer-btn--secondary:hover {
   background: rgba(30, 41, 59, 0.95);
   border-color: rgba(148, 163, 184, 0.45);
   color: #ffffff;
 }
 
-.action-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-.action-btn:focus-visible {
-  outline: 2px solid #38bdf8;
-  outline-offset: 2px;
-}
-
-.action-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.action-btn__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-}
-
-.action-btn--primary {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.28));
-  border-color: rgba(56, 189, 248, 0.52);
-  color: #f8fafc;
-}
-
-.action-btn--primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.42), rgba(99, 102, 241, 0.42));
-  border-color: rgba(56, 189, 248, 0.78);
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.26);
-}
-
-.action-btn--active {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: rgba(56, 189, 248, 0.55);
-  color: #e0f2fe;
-}
-
-.action-btn--ghost {
+.randomizer-btn--ghost {
   background: transparent;
   border-color: rgba(148, 163, 184, 0.2);
   color: var(--text-secondary);
 }
 
-/* Randomizer Results Drawer */
-.random-results {
-  border-top: 1px solid rgba(148, 163, 184, 0.14);
-  background: rgba(6, 12, 27, 0.65);
+.randomizer-btn--ghost:hover {
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
 }
 
-.random-results__inner {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  padding: 0.65rem 0.95rem;
+@keyframes randomizer-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.48;
+  }
 }
 
-.random-result-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  max-width: 100%;
-  padding: 0.36rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid;
-  text-decoration: none;
-  font-size: 0.82rem;
-  color: #f8fafc;
-  transition: transform 0.18s ease, filter 0.18s ease;
+@keyframes randomizer-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.random-result-chip:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.12);
+.randomizer-spin-fast {
+  animation: randomizer-spin 0.65s linear infinite;
 }
 
-.random-result-chip__tamer {
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.random-result-chip__sep {
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  flex-shrink: 0;
-}
-
-.random-result-chip__deck {
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.random-result-chip__icon {
-  color: var(--text-secondary);
-  flex-shrink: 0;
+.randomizer-spin-slow {
+  animation: randomizer-spin 2.2s linear infinite;
 }
 
 /* =========================================================
@@ -828,13 +1222,93 @@ body {
   }
 }
 
-@media (max-width: 820px) {
-  .action-bar__divider {
-    display: none;
+@media (max-width: 860px) {
+  .randomizer-backdrop {
+    padding: 0.75rem;
   }
 
-  .action-bar__group--utilities {
-    margin-left: 0;
+  .randomizer-modal {
+    max-width: 580px;
+    max-height: calc(100dvh - 1.5rem);
+    border-radius: 22px;
+  }
+
+  .randomizer-modal__header {
+    padding: 1rem 1.15rem 0.9rem;
+  }
+
+  .randomizer-modal__body {
+    padding: 0.95rem 1.15rem;
+  }
+
+  .randomizer-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .randomizer-slot {
+    padding: 0.85rem 0.95rem 0.9rem;
+    border-radius: 17px;
+  }
+
+  .randomizer-slot__header {
+    margin-bottom: 0.65rem;
+  }
+
+  .randomizer-slot__content {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.95rem;
+  }
+
+  .randomizer-slot__stage {
+    width: 132px;
+    height: 108px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .randomizer-slot__halo {
+    width: 112px;
+    height: 112px;
+  }
+
+  .randomizer-slot__ring {
+    width: 98px;
+    height: 98px;
+  }
+
+  .randomizer-slot .tcg-card {
+    width: 56px;
+    border-radius: 7px;
+  }
+
+  .randomizer-slot .tcg-card--ace {
+    width: 62px;
+  }
+
+  .randomizer-slot__info {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .randomizer-slot__deck-name {
+    font-size: 0.98rem;
+  }
+
+  .randomizer-slot__deck-subtitle {
+    margin-bottom: 0.6rem;
+  }
+
+  .randomizer-slot__link {
+    width: auto;
+    align-self: flex-start;
+    padding: 0.42rem 0.78rem;
+    font-size: 0.76rem;
+  }
+
+  .randomizer-modal__footer {
+    padding: 0.85rem 1.15rem 0.95rem;
   }
 }
 
@@ -845,6 +1319,7 @@ body {
   }
 
   .vault-brand {
+    order: 1;
     gap: 0.7rem;
   }
 
@@ -858,7 +1333,17 @@ body {
     font-size: 1.28rem;
   }
 
+  .header-randomize-btn {
+    order: 2;
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
   .tamer-filter {
+    order: 3;
+    margin-left: 0;
     width: 100%;
     justify-content: space-between;
     padding: 0.35rem 0.45rem;
@@ -888,43 +1373,6 @@ body {
 
   .vault-shell {
     padding: 1rem 1rem 3rem;
-  }
-
-  .action-bar-wrap {
-    margin-bottom: 1.25rem;
-    border-radius: 14px;
-  }
-
-  .action-bar {
-    padding: 0.7rem 0.85rem;
-    gap: 0.65rem;
-  }
-
-  .action-bar__group {
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-  }
-
-  .action-bar__controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.45rem;
-  }
-
-  .action-btn {
-    justify-content: center;
-    min-height: 40px;
-    padding: 0.5rem 0.7rem;
-  }
-
-  .action-bar__group--utilities {
-    width: 100%;
-  }
-
-  .action-bar__group--utilities .action-btn--ghost {
-    width: 100%;
   }
 
   .vault-main {
@@ -1096,18 +1544,106 @@ body {
     border-radius: 10px;
   }
 
-  .random-results__inner {
-    padding: 0.6rem 0.75rem;
-    gap: 0.45rem;
+  .header-randomize-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
   }
 
-  .random-result-chip {
+  .randomizer-backdrop {
+    padding: 0.5rem;
+  }
+
+  .randomizer-modal {
+    max-height: calc(100dvh - 1rem);
+    border-radius: 18px;
+  }
+
+  .randomizer-modal__header {
+    padding: 0.85rem 0.9rem 0.75rem;
+    gap: 0.65rem;
+  }
+
+  .randomizer-modal__emblem {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .randomizer-modal__title {
+    font-size: 1rem;
+  }
+
+  .randomizer-modal__status {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .randomizer-modal__body {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .randomizer-slot {
+    padding: 0.75rem 0.8rem 0.8rem;
+    border-radius: 15px;
+  }
+
+  .randomizer-slot__content {
+    gap: 0.7rem;
+  }
+
+  .randomizer-slot__stage {
+    width: 116px;
+    height: 98px;
+  }
+
+  .randomizer-slot .tcg-card {
+    width: 50px;
+    border-radius: 6px;
+  }
+
+  .randomizer-slot .tcg-card--ace {
+    width: 55px;
+  }
+
+  .randomizer-slot__deck-name {
+    font-size: 0.9rem;
+  }
+
+  .randomizer-slot__deck-subtitle {
+    font-size: 0.64rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .randomizer-slot__link {
     width: 100%;
-    font-size: 0.78rem;
-    padding: 0.42rem 0.75rem;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.74rem;
   }
 
-  .random-result-chip__icon {
-    margin-left: auto;
+  .randomizer-modal__footer {
+    padding: 0.75rem 0.85rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .randomizer-modal__footer-actions {
+    width: 100%;
+    margin-left: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+  }
+
+  .randomizer-btn--ghost {
+    width: 100%;
+    order: 2;
+    min-height: 38px;
+    font-size: 0.8rem;
+  }
+
+  .randomizer-btn {
+    min-height: 40px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.82rem;
   }
 }

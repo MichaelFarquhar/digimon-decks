@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Layers } from 'lucide-react';
+import { Dices, Layers } from 'lucide-react';
 import { TAMER_ACCENTS } from '../styles/theme';
 import { TAMERS, type TamerFilter } from '../types/deck';
 
@@ -7,11 +7,19 @@ interface HeaderProps {
   readonly activeTamer: TamerFilter;
   readonly onSelectTamer: (tamer: TamerFilter) => void;
   readonly deckCounts: Record<TamerFilter, number>;
+  readonly onOpenRandomizer: () => void;
+  readonly hasRandomPicks: boolean;
 }
 
 const FILTER_OPTIONS: readonly TamerFilter[] = ['All', ...TAMERS];
 
-export function Header({ activeTamer, onSelectTamer, deckCounts }: HeaderProps) {
+export function Header({
+  activeTamer,
+  onSelectTamer,
+  deckCounts,
+  onOpenRandomizer,
+  hasRandomPicks,
+}: HeaderProps) {
   return (
     <header className="vault-header">
       <div className="vault-header__inner">
@@ -60,6 +68,22 @@ export function Header({ activeTamer, onSelectTamer, deckCounts }: HeaderProps) 
             })}
           </div>
         </nav>
+
+        <motion.button
+          type="button"
+          onClick={onOpenRandomizer}
+          className={`header-randomize-btn ${hasRandomPicks ? 'header-randomize-btn--active' : ''}`}
+          aria-label="Randomize decks for all 3 players"
+          title="Randomize decks"
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.94 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+        >
+          <Dices size={20} strokeWidth={2.1} />
+          {hasRandomPicks && (
+            <span className="header-randomize-btn__dot" aria-hidden="true" />
+          )}
+        </motion.button>
       </div>
     </header>
   );

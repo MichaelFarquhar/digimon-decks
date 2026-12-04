@@ -1,9 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { ActionBar, type RandomPicksMap } from './components/ActionBar';
 import { DeckShowcaseCard } from './components/DeckShowcaseCard';
 import { DigitalBackground } from './components/DigitalBackground';
 import { Header } from './components/Header';
+import {
+  RandomizerModal,
+  type RandomPicksMap,
+} from './components/RandomizerModal';
 import { DECKS } from './data/decks';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import {
@@ -36,6 +39,7 @@ function pickRandomDeck(
 export function App() {
   const [activeTamer, setActiveTamer] = useState<TamerFilter>('All');
   const [randomPicks, setRandomPicks] = useState<RandomPicksMap>({});
+  const [isRandomizerOpen, setIsRandomizerOpen] = useState(false);
 
   const autoUnfoldOnScroll = useMediaQuery(AUTO_UNFOLD_QUERY);
   const isCompactWidth = useMediaQuery(COMPACT_WIDTH_QUERY);
@@ -70,15 +74,6 @@ export function App() {
     [decksByTamer],
   );
 
-  const deckCountsByTamer = useMemo<Record<TamerName, number>>(
-    () => ({
-      Mike: decksByTamer.Mike.length,
-      JR: decksByTamer.JR.length,
-      Jussy: decksByTamer.Jussy.length,
-    }),
-    [decksByTamer],
-  );
-
   const visibleDecks = useMemo(() => {
     if (activeTamer === 'All') {
       return DECKS;
@@ -86,23 +81,31 @@ export function App() {
     return decksByTamer[activeTamer];
   }, [activeTamer, decksByTamer]);
 
-  const handleRollTamer = (tamer: TamerName) => {
-    const pool = decksByTamer[tamer];
-    setRandomPicks((prev) => {
-      const current = prev[tamer];
-      const chosen = pickRandomDeck(pool, current?.deck.id);
-      if (!chosen) return prev;
-      return {
-        ...prev,
-        [tamer]: {
-          deck: chosen,
-          rollCount: (current?.rollCount ?? 0) + 1,
-        },
-      };
-    });
-  };
+  const hasRandomPicks = useMemo(
+    () => TAMERS.some((tamer) => randomPicks[tamer] !== undefined),
+    [randomPicks],
+  );
 
-  const handleRollAll = () => {
+  const handleRollTamer = useCallback(
+    (tamer: TamerName) => {
+      const pool = decksByTamer[tamer];
+      setRandomPicks((prev) => {
+        const current = prev[tamer];
+        const chosen = pickRandomDeck(pool, current?.deck.id);
+        if (!chosen) return prev;
+        return {
+          ...prev,
+          [tamer]: {
+            deck: chosen,
+            rollCount: (current?.rollCount ?? 0) + 1,
+          },
+        };
+      });
+    },
+    [decksByTamer],
+  );
+
+  const handleRollAll = useCallback(() => {
     setRandomPicks((prev) => {
       const next: RandomPicksMap = { ...prev };
       for (const tamer of TAMERS) {
@@ -118,11 +121,19 @@ export function App() {
       }
       return next;
     });
-  };
+  }, [decksByTamer]);
 
-  const handleClearPicks = () => {
+  const handleClearPicks = useCallback(() => {
     setRandomPicks({});
-  };
+  }, []);
+
+  const handleOpenRandomizer = useCallback(() => {
+    setIsRandomizerOpen(true);
+  }, []);
+
+  const handleCloseRandomizer = useCallback(() => {
+    setIsRandomizerOpen(false);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -133,17 +144,11 @@ export function App() {
           activeTamer={activeTamer}
           onSelectTamer={setActiveTamer}
           deckCounts={deckCounts}
+          onOpenRandomizer={handleOpenRandomizer}
+          hasRandomPicks={hasRandomPicks}
         />
 
         <div className="vault-shell">
-          <ActionBar
-            randomPicks={randomPicks}
-            deckCountsByTamer={deckCountsByTamer}
-            onRollTamer={handleRollTamer}
-            onRollAll={handleRollAll}
-            onClearPicks={handleClearPicks}
-          />
-
           <main className="vault-main">
             <div className="vault-status-bar">
               <span className="vault-status-bar__text">
@@ -178,6 +183,16 @@ export function App() {
             </motion.section>
           </main>
         </div>
+
+        <RandomizerModal
+          isOpen={isRandomizerOpen}
+          onClose={handleCloseRandomizer}
+          decksByTamer={decksByTamer}
+          randomPicks={randomPicks}
+          onRollTamer={handleRollTamer}
+          onRollAll={handleRollAll}
+          onClearPicks={handleClearPicks}
+        />
       </div>
     </MotionConfig>
   );
